@@ -52,7 +52,7 @@ const faqs = [
   },
   {
     q: "Can our company start with the Small Package and upgrade later?",
-    a: "Yes. All VoltTrackSolar packages are engineered with modular scalability. You can start with the Small Package and easily expand your capacity, upgrade inverters, or integrate enterprise storage solutions as your energy needs expand."
+    a: "Yes. All VoltTrack Solar packages are engineered with modular scalability. You can start with the Small Package and easily expand your capacity, upgrade inverters, or integrate enterprise storage solutions as your energy needs expand."
   },
   {
     q: "Are the Get Started requests free and non-binding?",
@@ -132,13 +132,13 @@ export default function Packages() {
                       </td>
                       <td className="table-small-val">
                         <div className="table-cell-content">
-                          <span className="cell-check small-check"><Icon name="check" size={15}/></span>
+                          <span className="cell-check small-check"><Icon name="check" size={15} /></span>
                           <span>{row.small}</span>
                         </div>
                       </td>
                       <td className="table-enterprise-val">
                         <div className="table-cell-content">
-                          <span className="cell-check enterprise-check"><Icon name="check" size={15}/></span>
+                          <span className="cell-check enterprise-check"><Icon name="check" size={15} /></span>
                           <span>{row.enterprise}</span>
                         </div>
                       </td>
@@ -150,12 +150,12 @@ export default function Packages() {
                     <td></td>
                     <td className="table-foot-cta">
                       <Link to="/quote?package=small" className="button button-package button-package-small">
-                        Get Started <Icon name="arrow" size={16}/>
+                        Get Started <Icon name="arrow" size={16} />
                       </Link>
                     </td>
                     <td className="table-foot-cta">
                       <Link to="/quote?package=enterprise" className="button button-package button-package-enterprise">
-                        Get Started <Icon name="arrow" size={16}/>
+                        Get Started <Icon name="arrow" size={16} />
                       </Link>
                     </td>
                   </tr>

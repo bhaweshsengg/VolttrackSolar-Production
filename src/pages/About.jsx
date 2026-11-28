@@ -9,7 +9,7 @@ export default function About() {
     return (
         <>
             <PageHero
-                eyebrow="About VoltTrackSolar"
+                eyebrow="About VoltTrack Solar"
                 title="Solar expertise with a Wellington Region focus"
                 text="Practical renewable energy solutions for homes, businesses and properties across Aotearoa."
             />
@@ -24,7 +24,7 @@ export default function About() {
                             <SectionHeading
                                 eyebrow="Who We Are"
                                 title="Helping New Zealand make better use of the sun"
-                                text="VoltTrackSolar Solutions is built around a simple idea: solar should be understandable, well designed and useful in everyday life. We work with homeowners and businesses to turn available roof space and energy data into practical solar solutions."
+                                text="VoltTrack Solar Solutions is built around a simple idea: solar should be understandable, well designed and useful in everyday life. We work with homeowners and businesses to turn available roof space and energy data into practical solar solutions."
                             />
                             <p>Our approach brings system design, solar panel installation, battery storage and maintenance together, so customers have one clear path from first enquiry to long-term support.</p>
                             <div className="about-values">

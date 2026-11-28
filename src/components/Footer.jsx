@@ -42,7 +42,7 @@ export default function Footer() {
     </div>
     <div className="footer-bottom">
       <div className="container">
-        <span>© {new Date().getFullYear()} VoltTrackSolar Solutions. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} VoltTrack Solar Solutions. All rights reserved.</span>
 
         <a href="https://bizapps365.co.nz/" target="_blank" rel="noopener noreferrer">
           Designed &amp; Developed by BizApp365.

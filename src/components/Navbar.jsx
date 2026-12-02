@@ -545,12 +545,21 @@ export default function Navbar() {
             </NavLink> */}
 
             <NavLink
+              to="/solar-news"
+              className={({ isActive }) => (isActive ? 'active' : '')}
+              onClick={close}
+            >
+              Solar News
+            </NavLink>
+
+            {/* Temporarily hidden Contact Us menu item */}
+            {/* <NavLink
               to="/contact"
               className={({ isActive }) => (isActive ? 'active' : '')}
               onClick={close}
             >
-              Contact
-            </NavLink>
+              Contact Us
+            </NavLink> */}
 
             <Link to="/quote" className="nav-cta" onClick={close}>
               Get A Free Quote <Icon name="arrow" size={17} />

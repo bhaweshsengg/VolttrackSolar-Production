@@ -19,7 +19,8 @@ export default function Footer() {
         <Link to="/packages">Our Packages</Link>
         <Link to="/packages/details#package-specs">Package Specifications</Link>
         {/* <Link to="/testimonials">Testimonials</Link> */}
-        <Link to="/contact">Contact</Link>
+        <Link to="/solar-news">Solar News</Link>
+        {/* <Link to="/contact">Contact Us</Link> */}
       </div>
       <div>
         <h3>Hardware &amp; Services</h3>

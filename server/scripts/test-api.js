@@ -73,6 +73,11 @@ async function runApiTests() {
     assert(smtpStatus.body.smtp.host === 'mail.volttracksolar.co.nz', 'Correct host reported');
     assert(smtpStatus.body.smtp.port === 465, 'Correct port 465 reported');
 
+    console.log('\n[TEST 2.1] GET /api/whatsapp/status');
+    const waStatus = await request('/api/whatsapp/status');
+    assert(waStatus.status === 200, 'WhatsApp status endpoint returned 200');
+    assert(waStatus.body.whatsapp.recipientPhone === '64224266006', 'WhatsApp recipient phone matches 64224266006');
+
     console.log('\n[TEST 3] POST /api/enquiries - Missing required fields');
     const badReq = await request('/api/enquiries', {
       method: 'POST',

@@ -80,6 +80,7 @@ export async function dispatchEnquiryEmails(enquiry) {
     await updateEnquiryStatus(enquiry.id, {
       businessEmail: results.business.sent ? 'sent' : 'failed',
       customerAck: results.customer.sent ? 'sent' : 'failed',
+      emailError: results.business.error || results.customer.error || null,
       lastError: results.business.error || results.customer.error || null,
       messageIds: {
         business: results.business.messageId,

@@ -16,6 +16,7 @@ import PackageDetailPage from './pages/PackageDetailPage';
 import Projects from './pages/Projects';
 import Gallery from './pages/Gallery';
 import Packages from './pages/Packages';
+import SolarNews from './pages/SolarNews';
 import Testimonials from './pages/Testimonials';
 import Contact from './pages/Contact';
 import Quote from './pages/Quote';
@@ -64,7 +65,8 @@ export default function App() {
           <Route path="/energy-controller" element={<PackageDetails defaultTab="controller" />} />
           <Route path="/energy-gateway" element={<PackageDetails defaultTab="gateway" />} />
 
-          {/* Testimonials, Contact & Quote */}
+          {/* Solar News, Testimonials, Contact & Quote */}
+          <Route path="/solar-news" element={<SolarNews />} />
           <Route path="/testimonials" element={<Testimonials />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/quote" element={<Quote />} />

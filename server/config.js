@@ -54,6 +54,21 @@ export function parseSender(raw, defaultEmail = 'info@volttracksolar.co.nz', def
   return { name: defaultName, address: defaultEmail };
 }
 
+/**
+ * Safely normalizes a phone number to standard international digits-only format for WhatsApp Cloud API.
+ * e.g. "+64 22 426 6006" -> "64224266006", "022 426 6006" -> "64224266006"
+ */
+export function normalizeWhatsAppNumber(raw, defaultNumber = '64224266006') {
+  if (!raw) return defaultNumber;
+  const digits = String(raw).replace(/\D/g, '');
+  if (!digits) return defaultNumber;
+  // If NZ local format starting with 0 (e.g. 0224266006, 10 digits)
+  if (digits.startsWith('0') && digits.length >= 9) {
+    return `64${digits.slice(1)}`;
+  }
+  return digits;
+}
+
 const smtpUser = getEnvValue('SMTP_USER', 'EMAIL_USER', 'MAIL_USER') || 'info@volttracksolar.co.nz';
 
 export const config = {
@@ -88,6 +103,23 @@ export const config = {
     ),
   },
 
+  // WhatsApp Business Cloud API Configuration
+  whatsapp: {
+    enabled: (() => {
+      const en = getEnvValue('WHATSAPP_ENABLED');
+      return en !== '' ? en.toLowerCase() === 'true' : true;
+    })(),
+    recipientPhone: normalizeWhatsAppNumber(
+      getEnvValue('WHATSAPP_RECIPIENT_PHONE', 'BUSINESS_WHATSAPP') || '64224266006'
+    ),
+    phoneNumberId: getEnvValue('WHATSAPP_PHONE_NUMBER_ID'),
+    accessToken: getEnvValue('WHATSAPP_ACCESS_TOKEN', 'WHATSAPP_TOKEN', 'META_WHATSAPP_TOKEN'),
+    apiVersion: getEnvValue('WHATSAPP_API_VERSION') || 'v21.0',
+    templateName: getEnvValue('WHATSAPP_TEMPLATE_NAME') || '',
+    templateLang: getEnvValue('WHATSAPP_TEMPLATE_LANG') || 'en_US',
+    messageType: getEnvValue('WHATSAPP_MESSAGE_TYPE') || 'auto', // 'auto' | 'template' | 'text'
+  },
+
   // Security & Rate Limiting
   rateLimit: {
     maxPerWindow: Number(getEnvValue('RATE_LIMIT_MAX') || 5), // 5 requests per IP
@@ -103,6 +135,16 @@ export const config = {
       this.smtp.password !== 'YOUR_ACTUAL_EMAIL_PASSWORD' &&
       this.smtp.password !== 'your-smtp-password' &&
       this.smtp.password !== 'your-actual-smtp-password'
+    );
+  },
+
+  isWhatsAppConfigured() {
+    return Boolean(
+      this.whatsapp.enabled &&
+      this.whatsapp.phoneNumberId &&
+      this.whatsapp.accessToken &&
+      this.whatsapp.accessToken !== 'YOUR_WHATSAPP_ACCESS_TOKEN' &&
+      this.whatsapp.accessToken !== 'your_actual_whatsapp_token'
     );
   }
 };

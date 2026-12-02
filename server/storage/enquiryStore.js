@@ -87,8 +87,12 @@ export async function saveEnquiry(enquiryData) {
     status: {
       businessEmail: 'pending', // 'pending' | 'sent' | 'failed'
       customerAck: 'pending',   // 'pending' | 'sent' | 'failed'
+      whatsappNotification: 'pending', // 'pending' | 'sent' | 'failed' | 'not_configured'
       attempts: 0,
       lastError: null,
+      emailError: null,
+      whatsappError: null,
+      whatsappMessageId: null,
     },
     meta: {
       ip: enquiryData.ip || 'unknown',
@@ -126,7 +130,9 @@ export async function updateEnquiryStatus(id, statusUpdate) {
 
     return record;
   } catch (err) {
-    console.error(`Failed to update status for enquiry ${id}:`, err.message);
+    if (err.code !== 'ENOENT') {
+      console.error(`Failed to update status for enquiry ${id}:`, err.message);
+    }
     return null;
   }
 }

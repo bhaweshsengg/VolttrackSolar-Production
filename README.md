@@ -1,4 +1,4 @@
-# VoltTrackSolar Solutions
+# VoltTrack Solar Solutions
 
 New Zealand-focused website for VoltTrack Solar Solutions built with React, Vite, Express, and Nodemailer.
 

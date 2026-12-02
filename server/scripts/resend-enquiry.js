@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import { getEnquiryById, updateEnquiryStatus, getPendingEnquiries } from '../storage/enquiryStore.js';
 import { dispatchEnquiryEmails } from '../email/dispatcher.js';
+import { dispatchWhatsAppEnquiry } from '../whatsapp/dispatcher.js';
 import { config } from '../config.js';
 
 async function main() {
@@ -49,6 +50,15 @@ async function main() {
       console.log(`  ✓ Customer Acknowledgement Sent! (MessageId: ${results.customer.messageId})`);
     } else {
       console.error(`  ✗ Customer Acknowledgement Failed: ${results.customer.error}`);
+    }
+
+    if (config.isWhatsAppConfigured()) {
+      const waResults = await dispatchWhatsAppEnquiry(item);
+      if (waResults.sent) {
+        console.log(`  ✓ WhatsApp Notification Sent to +64 22 426 6006! (MessageId: ${waResults.messageId})`);
+      } else {
+        console.error(`  ✗ WhatsApp Notification Failed: ${waResults.error}`);
+      }
     }
   }
 

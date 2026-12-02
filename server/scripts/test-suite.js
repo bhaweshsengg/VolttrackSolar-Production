@@ -15,6 +15,9 @@ import {
   getEnquiryById,
   generateReferenceId
 } from '../storage/enquiryStore.js';
+import { normalizeWhatsAppNumber } from '../config.js';
+import { renderWhatsAppTextMessage, renderWhatsAppTemplatePayload } from '../whatsapp/templates.js';
+import { dispatchWhatsAppEnquiry } from '../whatsapp/dispatcher.js';
 
 let passed = 0;
 let failed = 0;
@@ -160,6 +163,39 @@ async function runTests() {
   assert(customerMail.html.includes('Thank you for contacting'), 'Customer template has thank you message');
   assert(customerMail.html.includes('VTS-20261110-TEST01'), 'Customer template includes reference ID');
   assert(customerMail.html.includes('https://www.volttracksolar.co.nz/'), 'Customer template includes website link');
+
+  console.log('\n[TEST 7] WhatsApp Cloud API Integration & Duplicate Prevention');
+  assert(normalizeWhatsAppNumber('+64 22 426 6006') === '64224266006', '+64 22 426 6006 normalized to 64224266006');
+  assert(normalizeWhatsAppNumber('022 426 6006') === '64224266006', '022 426 6006 normalized to 64224266006');
+  assert(normalizeWhatsAppNumber('64224266006') === '64224266006', '64224266006 format verified');
+
+  const waText = renderWhatsAppTextMessage(testEnquiry);
+  assert(waText.includes('VTS-20261110-TEST01'), 'WhatsApp text includes enquiry reference ID');
+  assert(waText.includes('Jane Doe'), 'WhatsApp text includes customer name');
+  assert(waText.includes('021 345 6789'), 'WhatsApp text includes customer phone');
+  assert(waText.includes('jane.doe@example.co.nz'), 'WhatsApp text includes customer email');
+  assert(waText.includes('Tauranga'), 'WhatsApp text includes property location');
+  assert(waText.includes('Commercial property'), 'WhatsApp text includes property type');
+  assert(waText.includes('30kW rooftop solar'), 'WhatsApp text includes complete enquiry details');
+
+  const waTemplate = renderWhatsAppTemplatePayload(testEnquiry, 'volttrack_quote_alert', 'en_US');
+  assert(waTemplate.name === 'volttrack_quote_alert', 'WhatsApp template name set');
+  assert(waTemplate.components[0].parameters.length === 7, 'WhatsApp template has 7 body parameters');
+
+  // Test duplicate prevention with mock client
+  let waApiHits = 0;
+  const mockClient = async () => {
+    waApiHits++;
+    return { success: true, messageId: 'wamid.TEST12345' };
+  };
+
+  const waDispatch1 = await dispatchWhatsAppEnquiry(testEnquiry, { clientMock: mockClient });
+  assert(waDispatch1.sent === true && waDispatch1.messageId === 'wamid.TEST12345', 'Initial WhatsApp dispatch succeeds');
+  assert(waApiHits === 1, 'WhatsApp API invoked for new enquiry');
+
+  const waDispatch2 = await dispatchWhatsAppEnquiry(testEnquiry, { clientMock: mockClient });
+  assert(waDispatch2.sent === true && waDispatch2.duplicateSkipped === true, 'Duplicate WhatsApp dispatch prevented');
+  assert(waApiHits === 1, 'WhatsApp API was not invoked on duplicate dispatch');
 
   console.log('\n====================================================');
   console.log(`Results: ${passed} Passed, ${failed} Failed`);

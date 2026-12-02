@@ -6,7 +6,7 @@ export default function Footer() {
   return <footer className="footer">
     <div className="container footer-grid">
       <div>
-        <Link className="brand footer-brand" to="/"><span className="brand-mark"><Icon name="sun" size={25} /></span><span>VoltTrack<span>Solar</span> <small>Solutions</small></span></Link>
+        <Link className="brand footer-brand" to="/"><span className="brand-mark"><Icon name="sun" size={25} /></span><span>VoltTrack <span>Solar</span> <small>Solutions</small></span></Link>
         <p>Smarter solar and battery storage engineered for the Greater Wellington Region and across New Zealand, from custom system design through cyclone-rated installation and ongoing care.</p>
       </div>
       <div>
